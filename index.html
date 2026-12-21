@@ -5163,12 +5163,12 @@ a.module-card:hover {
   line-height: 1.6;
 }
 .course-layout .reader-prose {
-  font-size: 16.5px;
-  line-height: 1.75;
+  font-size: 17px;
+  line-height: 1.7;
   counter-reset: sec fig;
 }
 .course-layout .reader-prose > * + * {
-  margin-top: 16px;
+  margin-top: 18px;
 }
 .course-layout .reader-prose p,
 .course-layout .reader-prose ul,
@@ -5183,6 +5183,36 @@ a.module-card:hover {
   padding: 2px 6px;
   background: rgba(226, 232, 227, 0.08);
   color: #e8f1ea;
+}
+/* A long path or name inside a sentence wraps instead of pushing a phone's page sideways. */
+.course-layout :not(pre) > code {
+  overflow-wrap: break-word;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+/* The lists under the lesson are grids: an item may shrink, so its long code word can wrap. */
+.course-layout .takeaways li,
+.course-layout .interview-qs li,
+.course-layout .homework li {
+  min-width: 0;
+}
+/* The same for a very long name written as plain text (an error code, a setting). */
+.course-layout .reader p,
+.course-layout .reader li {
+  overflow-wrap: break-word;
+}
+.course-layout .takeaways li,
+.course-layout .interview-qs li,
+.course-layout .homework li,
+.course-layout .option-text {
+  overflow-wrap: anywhere;
+}
+/* The chip above is for words inside a sentence; a code block's lines stay plain. */
+.course-layout .reader-prose pre code {
+  padding: 0;
+  background: none;
+  font-size: inherit;
+  color: var(--text);
 }
 .course-layout .reader-prose li + li {
   margin-top: 8px;
@@ -5213,6 +5243,18 @@ a.module-card:hover {
 .course-layout .reader-prose h3 + * {
   margin-top: 14px;
 }
+/* A part inside a section: larger than the text under it, with air above. */
+.course-layout .reader-prose h4 {
+  margin-top: 38px;
+  font-size: 19px;
+  line-height: 1.35;
+  letter-spacing: -0.006em;
+  color: #f1f5f2;
+  scroll-margin-top: calc(var(--nav-h) + 24px);
+}
+.course-layout .reader-prose h4 + * {
+  margin-top: 10px;
+}
 
 /* ---------------------------------------------------------------- wide elements */
 
@@ -5223,28 +5265,93 @@ a.module-card:hover {
 .course-layout .reader-prose .code-card {
   margin: 22px 0;
 }
-.course-layout .reader-prose .code-body pre {
-  font-size: 14px;
+.course-layout .reader-prose .code-card figcaption {
+  min-height: 36px;
+  padding: 3px 8px 3px 18px;
 }
+.course-layout .reader-prose .code-body pre {
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+/* Printed text (what a program showed, a file tree) has no line numbers. */
+.course-layout .reader-prose .code-card[data-lang='text'] .code-body {
+  display: block;
+}
+.course-layout .reader-prose .code-card[data-lang='text'] .code-gutter,
+.course-layout .reader-prose .code-card[data-lang='text'] .code-lang {
+  display: none;
+}
+
+/* An example and what it prints are one block: the code on top, its output under it. */
+.course-layout .reader-prose .code-card:is([data-lang='python'], [data-lang='sql'], [data-lang='bash']):has(+ .code-card[data-lang='text']) {
+  margin-bottom: 0;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.course-layout .reader-prose .code-card:is([data-lang='python'], [data-lang='sql'], [data-lang='bash']) + .code-card[data-lang='text'] {
+  margin-top: 0;
+  border-top: 0;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  background: var(--code-head);
+}
+.course-layout .reader-prose .code-card:is([data-lang='python'], [data-lang='sql'], [data-lang='bash']) + .code-card[data-lang='text'] figcaption {
+  min-height: 0;
+  padding: 8px 8px 0 18px;
+  background: none;
+  border-bottom: 0;
+}
+.course-layout .reader-prose .code-card:is([data-lang='python'], [data-lang='sql'], [data-lang='bash']) + .code-card[data-lang='text'] .code-file:empty::before {
+  content: 'Natija';
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+:root[lang='en'] .course-layout .reader-prose .code-card:is([data-lang='python'], [data-lang='sql'], [data-lang='bash']) + .code-card[data-lang='text'] .code-file:empty::before {
+  content: 'Output';
+}
+.course-layout .reader-prose .code-card:is([data-lang='python'], [data-lang='sql'], [data-lang='bash']) + .code-card[data-lang='text'] .code-pre {
+  padding-top: 4px;
+  padding-bottom: 14px;
+}
+.course-layout .reader-prose .code-card:is([data-lang='python'], [data-lang='sql'], [data-lang='bash']) + .code-card[data-lang='text'] .code-pre code {
+  color: #cfd9d2;
+}
+
+/* What Run shows sits right under its code, like the printed output it replaces. */
+.course-layout .reader-prose .code-card.has-run {
+  margin-bottom: 0;
+}
+.course-layout .reader-prose .code-run-out {
+  max-width: 880px;
+  margin-top: 0;
+  background: var(--code-head);
+}
+
+/* A table is as wide as its content needs, so a short one keeps its columns close together. */
 .course-layout .reader-prose .md-table {
+  width: fit-content;
+  max-width: min(100%, 880px);
   margin: 22px 0;
   border: 1px solid var(--line);
 }
 .course-layout .reader-prose .md-table table {
   font-size: 15px;
   line-height: 1.5;
+  font-variant-numeric: tabular-nums;
 }
 .course-layout .reader-prose .md-table th,
 .course-layout .reader-prose .md-table td {
-  padding: 12px 18px;
+  padding: 9px 18px;
 }
 .course-layout .reader-prose .md-table thead th {
   background: transparent;
   border-bottom: 1px solid var(--line-strong);
-  font-size: 12.5px;
+  font-size: 13.5px;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--text-2);
 }
 .course-layout .reader-prose .md-table tbody tr:nth-child(even) {
@@ -9832,6 +9939,11 @@ toqlar = []
         stateLabelColor: v('--text', '#e2e8e3'),
         compositeBackground: v('--bg-raised', '#111613'),
         transitionColor: '#6f8a76',
+        // Table diagrams: two quiet row shades instead of the default black stripes.
+        attributeBackgroundColorOdd: v('--surface', '#151b17'),
+        attributeBackgroundColorEven: v('--surface-2', '#1b231e'),
+        rowOdd: v('--surface', '#151b17'),
+        rowEven: v('--surface-2', '#1b231e'),
       },
     });
     mermaidReady = window.mermaid;
